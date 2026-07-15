@@ -1,11 +1,17 @@
 import streamlit as st
 
-st.title("Streamlit 体验")
-name = st.text_input("你的名字:")
-grade = st.selectbox("你的年级:", ["大一", "大二", "大三", "大四"])
+# 页面标题
+st.title("Streamlit简易交互演示")
+# 文本输入框
+username = st.text_input("请输入你的姓名：")
+# 下拉选择框
+grade = st.selectbox("选择你的年级", ["大一", "大二", "大三", "大四"])
+# 按钮
+btn = st.button("点击打招呼")
 
-if st.button("打招呼"):
-    if name.strip():
-        st.success(f"你好,{name}!你是{grade}学生。")
+# 按钮点击逻辑
+if btn:
+    if username.strip() == "":
+        st.warning("警告：请输入姓名后再点击按钮！")
     else:
-        st.warning("请输入名字")
+        st.success(f"你好 {username}，你是{grade}的同学！")
