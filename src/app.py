@@ -20,7 +20,7 @@ elif menu == "AI对话":
         if st.button("查询学生成绩"):
             st.session_state.input_text = "帮我查询学生成绩"
     with col2:
-        if st.button("统计班级人数"):
+        if st.button("统计班级人数"):git commit -m "拆分首页和校园服务页面"
             st.session_state.input_text = "统计各班总人数"
     with col3:
         if st.button("查看全部学生"):
