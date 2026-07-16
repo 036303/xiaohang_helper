@@ -1,0 +1,20 @@
+import streamlit as st
+
+st.title("简易计算器")
+num1 = st.number_input("输入第一个数字")
+num2 = st.number_input("输入第二个数字")
+op = st.selectbox("选择运算", ["+", "-", "*", "/"])
+
+if st.button("计算"):
+    if op == "+":
+        res = num1 + num2
+    elif op == "-":
+        res = num1 - num2
+    elif op == "*":
+        res = num1 * num2
+    else:
+        if num2 == 0:
+            st.error("除数不能为0")
+        else:
+            res = num1 / num2
+    st.success(f"计算结果：{res}")

@@ -1,17 +1,15 @@
 import streamlit as st
 import requests
 from pathlib import Path
-from src.prompts import load_school_info, get_system_prompt
+from prompts import load_school_info, get_system_prompt
 
-# 硅基流动API配置（替换成你自己的Key）
 API_URL = "https://api.siliconflow.cn/v1/chat/completions"
-API_KEY = "sk-kmjusxoerubrwceftixksekemgffqhowybrlvlwkrwptugqt"
+API_KEY = "sk-kmjusxoerubrwceftixksekemgffqhowybrlvhkwrwtpugqt"
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json"
 }
 
-# 预设12个推荐问题，按身份分组
 PRESET_QUESTIONS = {
     "新生": [
         "报到那天先去哪？",
@@ -33,19 +31,16 @@ PRESET_QUESTIONS = {
     ]
 }
 
-# 页面初始化
+# 任务3专属标题（区别任务2核心标识）
 st.title("小航 · 郑州航院校园信息助手")
 st.divider()
 
-# 身份选择下拉框
 user_role = st.selectbox("你是？", ["新生", "在校生", "教师"])
 
-# session_state保存输入问题，点击按钮自动填充
 if "question" not in st.session_state:
     st.session_state["question"] = ""
 user_question = st.text_input("输入你的校园问题", value=st.session_state["question"])
 
-# 推荐问题按钮区，4列布局
 st.markdown("### 快速提问推荐")
 cols = st.columns(4)
 q_list = PRESET_QUESTIONS[user_role]
@@ -57,14 +52,12 @@ for idx, q in enumerate(q_list):
 
 st.divider()
 
-# 问答主逻辑+全套异常处理
 if user_question.strip():
-    md_files = list(Path("data").glob("*.md"))
-    # 检测知识库文件缺失
+    md_files = list(Path("./data").glob("*.md"))
     if not md_files:
         st.warning("警告：data目录缺少校园md数据文件，无法正常问答")
     else:
-        system_text = get_system_prompt(user_role, load_school_info())
+        system_text = get_system_prompt(user_role, load_school_info(Path("./data")))
         request_data = {
             "model": "Qwen/Qwen2.5-7B-Instruct",
             "messages": [
@@ -75,7 +68,6 @@ if user_question.strip():
         try:
             with st.spinner("AI正在检索校园资料，请稍等..."):
                 resp = requests.post(API_URL, headers=HEADERS, json=request_data, timeout=30)
-                # API鉴权失败
                 if resp.status_code == 401:
                     st.error("API Key失效，请更换有效密钥")
                 elif resp.status_code != 200:
@@ -98,7 +90,6 @@ else:
     st.info("请输入问题，或点击上方推荐按钮快速提问")
 
 st.divider()
-# 底部静态电话黄页（API挂掉兜底）
 st.header("📞 校园电话黄页（离线兜底）")
 yellow_table = """
 | 部门 | 联系电话 |
