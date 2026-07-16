@@ -4,7 +4,8 @@ from pathlib import Path
 from prompts import load_school_info, get_system_prompt
 
 API_URL = "https://api.siliconflow.cn/v1/chat/completions"
-API_KEY = "sk-kmjusxoerubrwceftixksekemgffqhowybrlvhkwrwtpugqt"
+# API_KEY = "sk-kmjusxoerubrwceftixksekemgffqhowybrlvhkwrwtpugqt"
+API_KEY = "sk-baazydkwrwhdlumbirdrtzajprynprdkcskgicsngpksyfti"
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json"
